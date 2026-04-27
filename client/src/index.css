@@ -1,0 +1,272 @@
+:root {
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #e7ecf3;
+  background: #10141b;
+  line-height: 1.4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #10141b;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.auth-shell,
+.app-shell {
+  min-height: 100vh;
+}
+
+.auth-shell {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.auth-panel {
+  width: min(420px, 100%);
+  display: grid;
+  gap: 16px;
+  padding: 28px;
+  background: #171c24;
+  border: 1px solid #2a3442;
+  border-radius: 8px;
+}
+
+.auth-panel h1,
+.chat-header h3,
+.empty-chat h3,
+.sidebar-header h2 {
+  margin: 0;
+}
+
+.subtle,
+.hint,
+.contact-row p,
+.chat-header p,
+.empty-chat p,
+.status {
+  margin: 0;
+  color: #96a3b6;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: #6ea8ff;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+label,
+.search-label {
+  display: grid;
+  gap: 8px;
+  color: #c8d3e0;
+}
+
+input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #2d3a4b;
+  background: #0f141b;
+  color: #edf3fb;
+}
+
+button {
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 14px;
+  background: #4d8dff;
+  color: white;
+}
+
+.ghost-button {
+  background: transparent;
+  border: 1px solid #304154;
+  color: #d7e1ee;
+}
+
+.error {
+  margin: 0;
+  color: #ff9f9f;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+}
+
+.sidebar {
+  display: grid;
+  grid-template-rows: auto auto auto 1fr;
+  gap: 16px;
+  padding: 18px;
+  border-right: 1px solid #253041;
+  background: #141922;
+}
+
+.sidebar-header,
+.socket-row,
+.contact-row,
+.chat-header,
+.composer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sidebar-card {
+  padding: 14px;
+  background: #1a212b;
+  border: 1px solid #2b3645;
+  border-radius: 8px;
+}
+
+.socket-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  text-transform: capitalize;
+}
+
+.socket-pill.connected {
+  background: #1d4330;
+  color: #8fe0a8;
+}
+
+.socket-pill.disconnected {
+  background: #472727;
+  color: #ffb1b1;
+}
+
+.contact-list {
+  display: grid;
+  gap: 8px;
+  overflow: auto;
+}
+
+.contact-row {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #2b3645;
+  background: #1a212b;
+  color: inherit;
+  text-align: left;
+}
+
+.contact-row.active {
+  border-color: #4d8dff;
+  background: #202a38;
+}
+
+.presence-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  flex: 0 0 auto;
+}
+
+.presence-dot.online {
+  background: #57d384;
+}
+
+.presence-dot.offline {
+  background: #5f6c7a;
+}
+
+.chat-panel {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  min-width: 0;
+}
+
+.chat-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid #253041;
+}
+
+.message-list {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  padding: 24px;
+  overflow: auto;
+  background: #0f141b;
+}
+
+.message-bubble {
+  max-width: min(72ch, 80%);
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #2b3645;
+  display: grid;
+  gap: 6px;
+}
+
+.message-bubble p,
+.message-bubble span {
+  margin: 0;
+}
+
+.message-bubble span {
+  color: #91a0b2;
+  font-size: 12px;
+}
+
+.message-bubble.outgoing {
+  justify-self: end;
+  background: #1c3159;
+  border-color: #325693;
+}
+
+.message-bubble.incoming {
+  background: #1a212b;
+}
+
+.composer {
+  padding: 18px 24px;
+  border-top: 1px solid #253041;
+  background: #141922;
+}
+
+.composer input {
+  flex: 1 1 auto;
+}
+
+.empty-chat,
+.empty-state {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: #9ba8ba;
+  padding: 32px;
+}
+
+.chat-error {
+  padding: 0 24px 18px;
+}
+
+@media (max-width: 920px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    border-right: 0;
+    border-bottom: 1px solid #253041;
+  }
+}
